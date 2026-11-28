@@ -678,6 +678,7 @@
 (function(){
   "use strict";
   var STORE_KEY="dt_detective_case_v1";
+  var INTRO_KEY="dt_detective_intro_v3";
   var COLS=["#2E5EAA","#16837E","#7A5C99","#D2762B","#3E8E5A"];
   var NAVS=[
     {n:0,z:"开场立案",e:"BRIEF",c:"#332A1F"},
@@ -703,6 +704,7 @@
     NAVS.forEach(function(it){
       nh+='<button class="nav-btn" data-go="'+it.n+'" style="--c:'+it.c+'"><span class="nn">'+(it.n===0?"00":it.n===6?"★":(it.n<10?"0"+it.n:it.n))+'</span><span class="nt"><span class="e">'+it.e+'</span><div class="z">'+it.z+'</div></span></button>';
     });
+    nh='<button class="nav-btn" data-go="9" style="--c:#8A7A60"><span class="nn">▷</span><span class="nt"><span class="e">INTRO</span><div class="z">从 Demo 到产品</div></span></button>'+nh;
     nw.innerHTML=nh;
     NAVS.forEach(function(it,i){
       if(i===0)return;
@@ -1003,7 +1005,8 @@
   $("#caseInput").value=state.caseText||"";
   var h=parseInt((location.hash||"").replace("#s",""),10);
   if(!isNaN(h)&&unlocked(h))state.step=h;
-  else if(!state.caseText.trim()&&!state.done.some(Boolean))state.step=9;
+  else if(!localStorage.getItem(INTRO_KEY)||(!state.caseText.trim()&&!state.done.some(Boolean)))state.step=9;
+  try{localStorage.setItem(INTRO_KEY,"3");}catch(e){}
   render();
 })();
 </script>
