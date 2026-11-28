@@ -366,7 +366,7 @@
 
   <header>
     <div>
-      <span class="htag">CASE FILE No.001 · 互动练习册</span>
+      <span class="htag" data-go="9" style="cursor:pointer;" title="回到封面">CASE FILE No.001 · 互动练习册</span>
       <h1>产品侦探<span class="u">闯关实录</span>：跟着小林破案，写下你自己的案卷</h1>
     </div>
     <div class="progress" id="progress"></div>
@@ -386,6 +386,29 @@
     <!-- 舞台 -->
     <section class="stage" id="stage">
       <span class="tape"></span><span class="tape t2"></span>
+
+      <!-- s9 封面：从 Demo 到产品 -->
+      <div class="view cover" data-view="9" style="--c:#332A1F;">
+        <div class="cover-kicker"><span class="htag" style="transform:none;">LESSON 02 · 设计思维 × AI</span><span class="cover-tag">M2 · 第二课 · 60 分钟</span></div>
+        <h1 class="cover-title">AI 一分钟做出的 <em>Demo</em>，<br>怎样变成一个<em>产品</em>？</h1>
+        <p class="cover-lead">AI 很快就能给你一个能点、能跑的 Demo。但「能跑」不等于「有人要」。今天用设计思维的五个动作，把 Demo 往前推一步——变成有人真的愿意用的东西。</p>
+        <div class="cover-flow">
+          <div class="cf-card demo"><span class="cf-no">你手上有的</span><h3>一个 Demo</h3>
+            <ul><li>十分钟就能做出来</li><li>演示的时候很惊艳</li><li>可是——为谁做的？</li><li>解决的是真问题吗？</li><li>有人试过、说好用吗？</li></ul></div>
+          <div class="cf-arrow">→</div>
+          <div class="cf-card mid"><span class="cf-no">中间差的五步</span><h3>设计思维</h3>
+            <div class="cf-loop"><span style="--c:#2E5EAA">共情</span><span style="--c:#16837E">定义</span><span style="--c:#7A5C99">构思</span><span style="--c:#D2762B">原型</span><span style="--c:#3E8E5A">测试</span></div>
+            <div class="cf-split"><div><span class="cf-who ai">AI 负责</span>搜资料、出点子、写代码、搭原型、扮用户</div><div><span class="cf-who you">你负责</span>听真用户说话、定问题、选方案、判断好不好</div></div>
+            <p>AI 能加速每一步。<b>但「为谁做、选哪个、算不算好」，得你来判断。</b></p></div>
+          <div class="cf-arrow">→</div>
+          <div class="cf-card prod"><span class="cf-no">你要做出的</span><h3>一个产品</h3>
+            <ul><li>有具体的人在用</li><li>那个问题真的被解决了</li><li>用完还愿意再来</li><li>说不清下一步改什么 → 回到共情</li></ul></div>
+        </div>
+        <div class="cover-foot">
+          <div class="cover-how"><b>今天怎么练</b>　① 先跟着产品侦探小 D，看小林的案子怎么破——五关，每关一枚通关章　② 再用同样的五步，写你自己的案卷</div>
+          <button class="btn btn-primary" data-go="0">进入练习册 →</button>
+        </div>
+      </div>
 
       <!-- s0 开场 -->
       <div class="view active" data-view="0">
@@ -651,7 +674,7 @@
     }
   }
   function unlocked(n){
-    if(n===0)return true;
+    if(n===0||n===9)return true;
     if(n<=5)return state.caseText.trim().length>0;
     return state.done.slice(1,6).every(Boolean);
   }
@@ -675,6 +698,7 @@
       p.className="pdot"+(n===state.step?" current":"")+((n<=5&&state.done[n])||(n===6&&state.done.slice(1,6).every(Boolean))?" done":"")+(!unlocked(n)?" locked":"");
       p.style.setProperty("--c",NAVS[n].c);
     });
+    var br=document.querySelector(".body-row");if(br)br.classList.toggle("cover-mode",state.step===9);
     renderCasePreview();
     if(state.step===6)renderSummary();
   }
@@ -930,6 +954,7 @@
   $("#caseInput").value=state.caseText||"";
   var h=parseInt((location.hash||"").replace("#s",""),10);
   if(!isNaN(h)&&unlocked(h))state.step=h;
+  else if(!state.caseText.trim()&&!state.done.some(Boolean))state.step=9;
   render();
 })();
 </script>
@@ -1075,6 +1100,47 @@ h1{font-size:clamp(17px,1.75vw,24px);margin-top:4px;letter-spacing:.3px;}
   .mat .price{font-size:12px;}
   .mat .time{font-size:11px;}
 }
+/* ===== 封面：从 Demo 到产品 ===== */
+.body-row.cover-mode .sidebar{display:none;}
+.cover{justify-content:space-between;gap:clamp(6px,1.2vh,14px);padding:clamp(14px,2.2vh,28px) clamp(16px,2.4vw,40px);}
+.cover-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cover-tag{font-size:clamp(11px,.9vw,14px);color:#8A7A60;font-weight:700;letter-spacing:1px;}
+.cover-title{font-size:clamp(22px,max(2.3vw,4vh),40px);line-height:1.2;margin-top:clamp(4px,.8vh,10px);letter-spacing:.5px;}
+.cover-title em{font-style:normal;background:linear-gradient(transparent 62%,rgba(232,181,60,.75) 62%);}
+.cover-lead{font-size:clamp(13.5px,max(1vw,1.8vh),17.5px);line-height:1.6;color:#4a3f30;max-width:72ch;margin-top:clamp(4px,.8vh,8px);}
+.cover-flow{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;gap:clamp(6px,.9vw,14px);align-items:stretch;flex:1;min-height:0;}
+.cf-card{border:2px solid #332A1F;border-radius:14px;background:#fff;box-shadow:4px 4px 0 rgba(51,42,31,.85);padding:clamp(8px,1.4vh,16px) clamp(10px,1.1vw,18px);display:flex;flex-direction:column;min-height:0;overflow:auto;}
+.cf-card.demo{background:#F7EFDD;}
+.cf-card.mid{background:#F3F7FF;border-color:#2E5EAA;}
+.cf-card.prod{background:#E6F3EB;border-color:#3E8E5A;}
+.cf-no{font-family:"Montserrat",sans-serif;font-size:clamp(9.5px,.75vw,11.5px);letter-spacing:1.5px;font-weight:800;color:#8A7A60;}
+.cf-card h3{font-size:clamp(16px,1.5vw,23px);margin:2px 0 clamp(4px,.7vh,8px);}
+.cf-card ul{list-style:none;font-size:clamp(12.5px,max(.95vw,1.6vh),15.5px);line-height:1.45;}
+.cf-card li{padding-left:16px;position:relative;margin-bottom:clamp(2px,.4vh,5px);}
+.cf-card li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#D2762B;}
+.cf-card.prod li::before{background:#3E8E5A;}
+.cf-arrow{display:flex;align-items:center;font-size:clamp(18px,1.8vw,28px);font-weight:900;color:#332A1F;}
+.cf-loop{display:flex;flex-wrap:wrap;gap:clamp(4px,.5vw,8px);margin:clamp(4px,.8vh,8px) 0;}
+.cf-loop span{font-size:clamp(11.5px,max(.9vw,1.5vh),14.5px);font-weight:900;color:#fff;background:var(--c);border:2px solid #332A1F;border-radius:999px;padding:clamp(3px,.5vh,6px) clamp(8px,.7vw,12px);}
+.cf-card.mid p{font-size:clamp(12.5px,max(.95vw,1.6vh),15.5px);line-height:1.5;}
+.cover-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.cover-how{font-size:clamp(12.5px,max(.95vw,1.6vh),15.5px);line-height:1.5;}
+/* 封面卡片：字随屏高放大，填满而不是留白 */
+.cf-card h3{font-size:clamp(17px,max(1.6vw,2.9vh),28px);}
+.cf-card ul{font-size:clamp(13px,max(1vw,2.6vh),19px);line-height:1.5;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;}
+.cf-card.mid{justify-content:flex-start;}
+.cf-split{flex:1;justify-content:space-evenly;}
+.cf-card.mid p{margin-top:auto;}
+.cf-card li{padding-left:18px;margin-bottom:clamp(3px,1vh,10px);}
+.cf-card li::before{width:8px;height:8px;}
+.cf-split{display:flex;flex-direction:column;gap:clamp(4px,.9vh,9px);margin:clamp(4px,.9vh,10px) 0;font-size:clamp(13px,max(1vw,2.1vh),17px);line-height:1.5;}
+.cf-split>div{border-radius:9px;padding:clamp(5px,.9vh,10px) clamp(8px,.8vw,12px);}
+.cf-split>div:first-child{background:#fff;border:1.5px solid #C9D8F2;}
+.cf-split>div:last-child{background:#FFF0C9;border:1.5px solid #E3B65A;}
+.cf-who{display:block;font-family:"Montserrat","Source Han Sans SC VF",sans-serif;font-weight:800;font-size:clamp(10px,.8vw,12.5px);letter-spacing:1.2px;margin-bottom:1px;}
+.cf-who.ai{color:#2E5EAA;} .cf-who.you{color:#B5651D;}
+.cf-card.mid p{font-size:clamp(13px,max(1vw,2vh),16.5px);}
+.cf-arrow{font-size:clamp(22px,2.2vw,34px);}
 </style>
 </body>
 </html>
