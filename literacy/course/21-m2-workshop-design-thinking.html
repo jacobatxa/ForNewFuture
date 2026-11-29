@@ -681,6 +681,9 @@
     fs.type='button';fs.className='fs-btn';fs.setAttribute('aria-label','全屏放映');fs.innerHTML='⛶ 全屏';
     fs.addEventListener('click',function(e){e.stopPropagation();toggleFS();});
     pw.appendChild(fs);
+    var bk=document.createElement('button');
+    bk.type='button';bk.className='fs-btn bk-btn';bk.setAttribute('data-go','9');bk.title='回到导学页（封面 · 五个动作）';bk.innerHTML='◀ 导学页';
+    pw.appendChild(bk);
   }
   function toggleFS(){
     var d=document,el=d.documentElement;
@@ -716,6 +719,7 @@
       p.style.setProperty("--c",NAVS[n].c);
     });
     var br=document.querySelector(".body-row");if(br)br.classList.toggle("cover-mode",state.step>=9);
+    $all(".bk-btn").forEach(function(b){b.style.display=(state.step===9)?"none":"inline-flex";});
     renderCasePreview();
     if(state.step===6)renderSummary();
   }
@@ -1177,6 +1181,9 @@ h1{font-size:clamp(17px,1.75vw,24px);margin-top:4px;letter-spacing:.3px;}
 .mem-div span{display:inline-block;font-family:"Montserrat",sans-serif;font-weight:800;font-size:clamp(10px,.75vw,12px);padding:0 6px;border-radius:999px;margin-right:4px;color:#fff;}
 .mem-div .ai{background:#2E5EAA;} .mem-div .you{background:#B5651D;}
 @media (max-height:720px){.mem-div span{font-size:10px;}}
+
+/* 头部「导学页」返回按钮：封面以外的每一页都可见 */
+.bk-btn{background:#332A1F;color:#FFFDF6;border-color:#332A1F;}
 </style>
 </body>
 </html>
