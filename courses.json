@@ -113,12 +113,12 @@
     {
       "id": "lit-m3-deck",
       "program": "literacy",
-      "title": "M3 · 产品与设计思维",
+      "title": "用产品思维和设计思维打造“真”产品",
       "kind": "deck",
       "status": "active",
-      "pages": 30,
-      "size": "0.9 MB",
-      "notes": "产品思维两件事（功能设计 + 交互设计）· 十个世界级真实案例解构 · 三个学生课题从 Demo 到产品 · AI 实操三步 · 安全与数据合规 · 60 分钟",
+      "pages": 31,
+      "size": "5.2 MB",
+      "notes": "产品思维两件事（功能设计 + 交互设计）· 12 个酷炫网站案例墙（点卡片跳官网）· 十个世界级真实案例解构 · AirPods Pro 可拖动 3D + 功能热点 · 三个学生课题从 Demo 到产品 · AI 实操三步 · 安全与数据合规 · 60 分钟",
       "updated": "2026-12-05",
       "path": "literacy/course/22-m3-product-design-deck.html",
       "source": "literacy/course/22-m3-product-design-deck.html"
